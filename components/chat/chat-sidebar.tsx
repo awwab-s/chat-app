@@ -34,7 +34,7 @@ export default function ChatSidebar({
   );
 
   return (
-    <div className="w-full md:w-80 2xl:w-96 bg-(--color-surface) border-r border-(--color-border-dark) flex flex-col h-screen">
+    <div className="w-full sm:w-64 lg:w-72 xl:w-80 flex-shrink-0 bg-(--color-surface) border-r border-(--color-border-dark) flex flex-col h-screen">
       {/* Header */}
       <div className="p-4 border-b border-(--color-border)">
         <div className="flex items-center justify-between mb-4">
@@ -50,7 +50,7 @@ export default function ChatSidebar({
             title="Settings"
           >
             <Settings
-              size={22}
+              size={20}
               className="text-(--color-text-secondary) hover:rotate-90 duration-300 transition-transform"
             />
           </button>
@@ -68,7 +68,7 @@ export default function ChatSidebar({
               placeholder="Search people..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 bg-(--color-background) border border-(--color-border) rounded-2xl text-(--color-text-primary) placeholder-(--color-text-tertiary) focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)]"
+              className="w-full pl-10 bg-(--color-background) border border-(--color-border) rounded-3xl text-(--color-text-primary) placeholder-(--color-text-tertiary) focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)]"
             />
             {/* <InputGroup className="bg-(--color-background) border border-(--color-border) rounded-2xl text-(--color-text-primary) placeholder-(--color-text-tertiary) focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)]">
               <InputGroupInput

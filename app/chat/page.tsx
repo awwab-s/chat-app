@@ -32,7 +32,7 @@ export default function ChatPage() {
     }
 
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+      setIsMobile(window.innerWidth < 640);
     };
     checkMobile();
     window.addEventListener("resize", checkMobile);
@@ -119,13 +119,15 @@ export default function ChatPage() {
 
           {selectedChat ? (
             <>
-              <ChatWindow
-                chatId={selectedChat}
-                user={user}
-                showInfoPanel={showInfoPanel}
-                onToggleInfoPanel={() => setShowInfoPanel(!showInfoPanel)}
-              />
+              {/* Chat Window */}
+                <ChatWindow
+                  chatId={selectedChat}
+                  user={user}
+                  showInfoPanel={showInfoPanel}
+                  onToggleInfoPanel={() => setShowInfoPanel(!showInfoPanel)}
+                />
 
+              {/* Info Panel */}
               {selectedUser && showInfoPanel && (
                 <ChatInfoPanel
                   user={selectedUser}
@@ -139,14 +141,11 @@ export default function ChatPage() {
           ) : (
             <div className="flex-1 flex items-center justify-center bg-(--color-background)">
               <div className="text-center space-y-4">
-                <MessageSquareMore
-                  className="mx-auto mb-2 text-(--color-primary) animate-bounce"
-                  size={96}
-                />
-                <h2 className="text-2xl font-bold text-(--color-text-primary)">
+                <MessageSquareMore className="mx-auto mb-2 text-(--color-primary) w-20 h-20 lg:w-24 lg:h-24 animate-bounce" />
+                <h2 className="text-2xl lg:text-3xl font-bold text-(--color-text-primary)">
                   Welcome to Chatty
                 </h2>
-                <p className="text-(--color-text-secondary)">
+                <p className="text-base lg:text-lg text-(--color-text-secondary)">
                   Select a conversation to start chatting
                 </p>
               </div>

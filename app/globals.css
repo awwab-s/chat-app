@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@plugin "daisyui";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -140,8 +141,8 @@ html[data-theme="ocean"] {
   --color-primary: theme(colors.sky.600);
   --color-primary-light: theme(colors.sky.400);
   --color-primary-dark: theme(colors.sky.800);
-  --color-accent: theme(colors.cyan.500);
-  --color-accent-light: theme(colors.cyan.300);
+  --color-accent: theme(colors.sky.500);
+  --color-accent-light: theme(colors.sky.300);
   --color-background: theme(colors.white);
   --color-surface: theme(colors.sky.50);
   --color-surface-secondary: theme(colors.sky.100);

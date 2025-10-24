@@ -19,7 +19,7 @@ export default function ChatInfoPanel({ user, messageCount, mediaCount, voiceCou
   })
 
   return (
-    <div className="w-full lg:w-72 bg-[var(--color-surface)] border-l border-[var(--color-border)] flex flex-col h-screen overflow-y-auto transition-all duration-300">
+    <div className="w-full md:w-48 lg:w-64 xl:w-80 2xl:w-96 bg-[var(--color-surface)] border-l border-[var(--color-border)] flex flex-col h-screen overflow-y-auto transition-all duration-300">
       <div className="p-4 border-b border-[var(--color-border)] flex items-center justify-between">
         <div className="flex items-center gap-2">
           {onClose && (
