@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import ChatSidebar from "@/components/chat/chat-sidebar";
 import ChatWindow from "@/components/chat/chat-window";
 import ChatInfoPanel from "@/components/chat/chat-info-panel";
-import SettingsPanel from "@/components/chat/settings-panel";
+import SettingsPanel from "@/components/chat-settings/settings-panel";
 import { MOCK_USERS, MOCK_MESSAGES } from "@/lib/mock-data";
 import { MessageSquareMore } from "lucide-react";
 
@@ -120,12 +120,12 @@ export default function ChatPage() {
           {selectedChat ? (
             <>
               {/* Chat Window */}
-                <ChatWindow
-                  chatId={selectedChat}
-                  user={user}
-                  showInfoPanel={showInfoPanel}
-                  onToggleInfoPanel={() => setShowInfoPanel(!showInfoPanel)}
-                />
+              <ChatWindow
+                chatId={selectedChat}
+                user={user}
+                showInfoPanel={showInfoPanel}
+                onToggleInfoPanel={() => setShowInfoPanel(!showInfoPanel)}
+              />
 
               {/* Info Panel */}
               {selectedUser && showInfoPanel && (

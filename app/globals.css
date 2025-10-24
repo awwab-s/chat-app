@@ -126,6 +126,7 @@ html[data-theme="default"] {
   --color-background: theme(colors.white);
   --color-surface: theme(colors.violet.50);
   --color-surface-secondary: theme(colors.violet.100);
+  --color-surface-tertiary: theme(colors.violet.200);
   --color-border: theme(colors.violet.200);
   --color-border-dark: theme(colors.violet.300);
   --color-ring: theme(colors.violet.300);
@@ -146,6 +147,7 @@ html[data-theme="ocean"] {
   --color-background: theme(colors.white);
   --color-surface: theme(colors.sky.50);
   --color-surface-secondary: theme(colors.sky.100);
+  --color-surface-tertiary: theme(colors.sky.200);
   --color-border: theme(colors.sky.200);
   --color-border-dark: theme(colors.sky.300);
   --color-ring: theme(colors.sky.300);
@@ -166,6 +168,7 @@ html[data-theme="forest"] {
   --color-background: theme(colors.white);
   --color-surface: theme(colors.emerald.50);
   --color-surface-secondary: theme(colors.emerald.100);
+  --color-surface-tertiary: theme(colors.emerald.200);
   --color-border: theme(colors.emerald.200);
   --color-border-dark: theme(colors.emerald.300);
   --color-ring: theme(colors.emerald.300);
@@ -186,6 +189,7 @@ html[data-theme="sunset"] {
   --color-background: theme(colors.white);
   --color-surface: theme(colors.orange.50);
   --color-surface-secondary: theme(colors.orange.100);
+  --color-surface-tertiary: theme(colors.orange.200);
   --color-border: theme(colors.orange.200);
   --color-border-dark: theme(colors.orange.300);
   --color-ring: theme(colors.orange.300);
@@ -206,8 +210,10 @@ html[data-theme="midnight"] {
   --color-background: theme(colors.slate.900);
   --color-surface: theme(colors.slate.800);
   --color-surface-secondary: theme(colors.slate.700);
+  --color-surface-tertiary: theme(colors.slate.600);
   --color-border: theme(colors.slate.600);
-  --color-ring: theme(colors.indigo.400);
+  --color-border-dark: theme(colors.slate.500);
+  --color-ring: theme(colors.indigo.500);
   --color-text-primary: theme(colors.slate.50);
   --color-text-secondary: theme(colors.slate.300);
   --color-text-tertiary: theme(colors.slate.400);
@@ -225,6 +231,7 @@ html[data-theme="rose"] {
   --color-background: theme(colors.white);
   --color-surface: theme(colors.rose.50);
   --color-surface-secondary: theme(colors.rose.100);
+  --color-surface-tertiary: theme(colors.rose.200);
   --color-border: theme(colors.rose.200);
   --color-border-dark: theme(colors.rose.300);
   --color-ring: theme(colors.rose.300);
@@ -244,20 +251,26 @@ html[data-theme="rose"] {
   }
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+
+/* .chat-scroll::-webkit-scrollbar {
+  width: var(--sb-size);
+  height: var(--sb-size);
 }
 
-::-webkit-scrollbar-track {
-  background-color: var(--color-surface-secondary);
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: var(--color-primary);
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-primary-dark);
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover);
 }
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: var(--sb-track);
+  border-radius: 9999px;
+}
+
+.chat-scroll::-webkit-scrollbar-button {
+  display: none;
+} */

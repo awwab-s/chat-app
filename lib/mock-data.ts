@@ -73,6 +73,14 @@ export const MOCK_USERS: User[] = [
     isOnline: true,
     unreadCount: 0,
   },
+  {
+    id: "8",
+    name: "Wissal Gigachadette",
+    avatar: "/wissal.png",
+    bio: "Yapping, giggling, and clowning 🤡\nSTATISTICS UGH",
+    isOnline: true,
+    unreadCount: 1,
+  },
 ]
 
 export const MOCK_MESSAGES: Message[] = [

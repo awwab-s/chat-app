@@ -11,6 +11,7 @@ import {
   MessageSquareMore,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import MessageBubble from "./message-bubble";
 import { MOCK_USERS, MOCK_MESSAGES } from "@/lib/mock-data";
 import { cx } from "class-variance-authority";
@@ -85,7 +86,7 @@ export default function ChatWindow({
   return (
     <div className="w-full flex-1 flex flex-col h-screen bg-(--color-background) overflow-x-hidden">
       {/* Chat Header */}
-      <div className="px-2 py-3 md:p-4 md: border-b border-(--color-border) bg-(--color-surface) flex items-center justify-between">
+      <div className="px-2 py-3 sm:p-3 border-b border-(--color-border) bg-(--color-surface) flex items-center justify-between">
         <div className="flex items-center">
           {onBack && (
             <button
@@ -98,15 +99,15 @@ export default function ChatWindow({
           <img
             src={selectedUser.avatar || "/placeholder.svg"}
             alt={selectedUser.name}
-            className="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover ml-1"
+            className="w-12 h-12 rounded-full object-cover ml-1"
           />
-          <div className="min-w-0 ml-3 md:ml-4">
-            <h2 className="font-semibold text-sm md:text-base text-(--color-text-primary) truncate">
+          <div className="min-w-0 ml-4">
+            <h2 className="font-semibold text-base text-(--color-text-primary) truncate">
               {selectedUser.name}
             </h2>
             <p
               className={cn(
-                "text-xs md:text-sm",
+                "text-sm",
                 selectedUser.isOnline
                   ? "text-green-500"
                   : "text-(--color-text-tertiary)"
@@ -122,7 +123,7 @@ export default function ChatWindow({
             className="p-2 hover:bg-(--color-surface-secondary) rounded-lg transition-colors duration-300 ease-in-out cursor-pointer"
             title="Start video call"
           >
-            <Video size={20} className="text-[var(--color-primary)]" />
+            <Video size={20} className="text-(--color-primary)" />
           </button>
 
           {onToggleInfoPanel && (
@@ -143,7 +144,7 @@ export default function ChatWindow({
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1 min-h-0 overflow-y-auto">
         {messages.length === 0 ? (
           <div className="flex items-center justify-center h-full">
             <div className="text-center space-y-2">
@@ -158,7 +159,7 @@ export default function ChatWindow({
           </div>
         ) : (
           messageGroups.map((group, groupIndex) => (
-            <div key={groupIndex} className="space-y-1 md:space-y-2">
+            <div key={groupIndex} className="space-y-1 md:space-y-2 px-4 pb-4">
               <div className="flex items-center gap-2 md:gap-3 my-4">
                 <div className="flex-1 h-px bg-(--color-border)" />
                 <span className="text-xs text-(--color-text-tertiary)">
@@ -172,7 +173,6 @@ export default function ChatWindow({
                 </span>
                 <div className="flex-1 h-px bg-(--color-border)" />
               </div>
-
               {group.messages.map((message) => (
                 <MessageBubble
                   key={message.id}
@@ -187,10 +187,10 @@ export default function ChatWindow({
           ))
         )}
         <div ref={messagesEndRef} />
-      </div>
+      </ScrollArea>
 
       {/* Input Area */}
-      <div className="p-3 md:p-4 border-t border-(--color-border) bg-(--color-surface)">
+      <div className="p-3 border-t border-(--color-border) bg-(--color-surface)">
         <div className="flex gap-3">
           <button className="p-2 hover:bg-(--color-surface-secondary) rounded-lg transition-colors duration-300 ease-in-out cursor-pointer">
             <ImageIcon size={20} className="text-(--color-primary)" />
@@ -204,7 +204,7 @@ export default function ChatWindow({
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
-            className="w-full bg-(--color-background) border border-(--color-border) rounded-3xl focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)] text-sm text-(--color-text-primary) placeholder-(--color-text-tertiary)"
+            className="w-full bg-(--color-background) border border-(--color-border) rounded-3xl focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)] text-sm text-(--color-text-primary)"
           />
           <button
             onClick={handleSendMessage}

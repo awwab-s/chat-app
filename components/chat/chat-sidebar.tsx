@@ -9,10 +9,11 @@ import {
 } from "@/components/ui/input-group";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { Plus, Search, Settings } from "lucide-react";
+import { Plus, Scroll, Search, Settings } from "lucide-react";
 import ChatItem from "./chat-item";
 import { MOCK_USERS } from "@/lib/mock-data";
 import { BotMessageSquare } from "lucide-react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface ChatSidebarProps {
   selectedChat: string;
@@ -34,7 +35,7 @@ export default function ChatSidebar({
   );
 
   return (
-    <div className="w-full sm:w-64 lg:w-72 xl:w-80 flex-shrink-0 bg-(--color-surface) border-r border-(--color-border-dark) flex flex-col h-screen">
+    <div className="w-full sm:w-64 lg:w-72 xl:w-80 flex-shrink-0 bg-(--color-surface) border-r border-(--color-border) flex flex-col h-screen">
       {/* Header */}
       <div className="p-4 border-b border-(--color-border)">
         <div className="flex items-center justify-between mb-4">
@@ -68,7 +69,7 @@ export default function ChatSidebar({
               placeholder="Search people..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 bg-(--color-background) border border-(--color-border) rounded-3xl text-(--color-text-primary) placeholder-(--color-text-tertiary) focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)]"
+              className="w-full pl-10 bg-(--color-background) border border-(--color-border) rounded-3xl text-sm text-(--color-text-primary) focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)]"
             />
             {/* <InputGroup className="bg-(--color-background) border border-(--color-border) rounded-2xl text-(--color-text-primary) placeholder-(--color-text-tertiary) focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)]">
               <InputGroupInput
@@ -95,7 +96,7 @@ export default function ChatSidebar({
       </div>
 
       {/* Users List */}
-      <div className="flex-1 overflow-y-auto">
+      <ScrollArea className="flex-1 min-h-0 overflow-y-auto">
         {filteredUsers.map((u) => (
           <ChatItem
             key={u.id}
@@ -104,19 +105,19 @@ export default function ChatSidebar({
             onClick={() => onSelectChat(u.id)}
           />
         ))}
-      </div>
+      </ScrollArea>
 
       <div className="p-4 border-t border-(--color-border) flex items-center gap-4">
         <img
           src={user.avatar || "/professional-man.png"}
           alt={user.name || "User Avatar"}
-          className="w-16 h-16 rounded-full object-cover bg-(--color-background)"
+          className="w-14 h-14 rounded-full object-cover bg-(--color-background)"
         />
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 ml-1">
           <p className="font-semibold text-lg text-(--color-text-primary) truncate">
             {user.name || "John Doe"}
           </p>
-          <p className="text-sm text-(--color-text-tertiary)">
+          <p className="text-sm text-green-500">
             {user.status || "Online"}
           </p>
         </div>
