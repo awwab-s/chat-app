@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowLeft, Upload, Save, LogOut, ChevronRight } from "lucide-react";
 import ThemeSelector from "./theme-selector";
 import ThemePreview from "./theme-preview";
+import { MOCK_USERS } from "@/lib/mock-data";
 
 interface SettingsPanelProps {
   user: any;
@@ -22,7 +23,7 @@ export default function SettingsPanel({
   onClose,
   onLogout,
 }: SettingsPanelProps) {
-  const [name, setName] = useState(user.name || "User");
+  const [name, setName] = useState(user?.name ?? "User");
   const [bio, setBio] = useState("Hey there! I am using Chatty 👋");
   const [profileImage, setProfileImage] = useState("/diverse-user-avatars.png");
   const [isSaved, setIsSaved] = useState(true);
@@ -181,7 +182,7 @@ export default function SettingsPanel({
         </div>
       </div>
 
-      <div
+      {/* <div
         className={`hidden md:flex flex-1 items-center justify-center p-6 bg-[var(--color-background)] ${
           !showPreview ? "md:hidden" : ""
         }`}
@@ -189,7 +190,7 @@ export default function SettingsPanel({
         <div className="w-full max-w-md">
           <ThemePreview theme={previewTheme} />
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import {
   InputGroup,
@@ -9,7 +10,7 @@ import {
 } from "@/components/ui/input-group";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { Plus, Scroll, Search, Settings } from "lucide-react";
+import { Hand, Plus, Scroll, Search, Settings } from "lucide-react";
 import ChatItem from "./chat-item";
 import { MOCK_USERS } from "@/lib/mock-data";
 import { BotMessageSquare } from "lucide-react";
@@ -18,24 +19,27 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 interface ChatSidebarProps {
   selectedChat: string;
   onSelectChat: (id: string) => void;
-  onSettingsClick: () => void;
   user: any;
 }
 
 export default function ChatSidebar({
   selectedChat,
   onSelectChat,
-  onSettingsClick,
   user,
 }: ChatSidebarProps) {
   const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
 
   const filteredUsers = MOCK_USERS.filter((u) =>
     u.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  const handleSettingsClick = () => {
+    router.push("/settings");
+  };
+
   return (
-    <div className="w-full sm:w-64 lg:w-72 xl:w-80 flex-shrink-0 bg-(--color-surface) border-r border-(--color-border) flex flex-col h-screen">
+    <div className="w-full sm:w-64 lg:w-72 xl:w-80 shrink-0 bg-(--color-surface) border-r border-(--color-border) flex flex-col h-screen">
       {/* Header */}
       <div className="p-4 border-b border-(--color-border)">
         <div className="flex items-center justify-between mb-4">
@@ -46,7 +50,7 @@ export default function ChatSidebar({
             </h1>
           </div>
           <button
-            onClick={onSettingsClick}
+            onClick={handleSettingsClick}
             className="p-2 hover:bg-(--color-surface-secondary) rounded-lg transition-colors duration-300 ease-in-out cursor-pointer"
             title="Settings"
           >
@@ -69,7 +73,7 @@ export default function ChatSidebar({
               placeholder="Search people..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 bg-(--color-background) border border-(--color-border) rounded-3xl text-sm text-(--color-text-primary) focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)]"
+              className="w-full pl-10 bg-(--color-background) border border-(--color-border) rounded-3xl text-sm text-(--color-text-primary) focus-visible:ring-(--color-ring) focus-visible:ring-1 focus-visible:border-(--color-ring)"
             />
             {/* <InputGroup className="bg-(--color-background) border border-(--color-border) rounded-2xl text-(--color-text-primary) placeholder-(--color-text-tertiary) focus-visible:ring-[var(--color-ring)] focus-visible:ring-1 focus-visible:border-[var(--color-ring)]">
               <InputGroupInput
