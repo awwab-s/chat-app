@@ -10,7 +10,7 @@ import { toast } from "sonner";
 
 interface SignInFormProps {
   isSignUp: boolean;
-  onSubmit: (email: string, password: string, name?: string) => Promise<void>;
+  onSubmit: (name?: string, email: string, password: string) => Promise<void>;
   onToggle: () => void;
 }
 

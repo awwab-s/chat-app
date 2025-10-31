@@ -10,10 +10,6 @@ export default function Home() {
   const router = useRouter();
   const [isSignUp, setIsSignUp] = useState(false);
 
-  // useEffect(() => {
-  //   toast.success("Welcome to Chatty! Please sign in or sign up to continue.");
-  // }, []);
-
   const handleSignUp = async (
     name: string,
     email: string,
@@ -38,13 +34,12 @@ export default function Home() {
 
       // Store user token
       localStorage.setItem("user", JSON.stringify(data.user));
-      localStorage.setItem("token", data.token);
 
       toast.success("Registration successful!");
       router.push("/chat");
     } catch (error) {
       console.error("Error during registration:", error);
-      toast.error("An error occurred during signing up.");
+      toast.error("An error occurred while signing up.");
     }
   };
 
@@ -68,13 +63,12 @@ export default function Home() {
 
       // Store user token
       localStorage.setItem("user", JSON.stringify(data.user));
-      localStorage.setItem("token", data.token);
 
       toast.success("Login successful!");
       router.push("/chat");
     } catch (error) {
       console.error("Error during login:", error);
-      toast.error("An error occurred during signing in.");
+      toast.error("An error occurred while signing in.");
     }
   };
 

@@ -35,18 +35,27 @@ export async function POST(request: Request) {
       expiresIn: "7d",
     });
 
-    return NextResponse.json(
-      {
-        message: "Login successful.",
+    const response = NextResponse.json(
+      { message: "Login successful.",
         user: {
           id: user._id,
           name: user.name,
           email: user.email,
         },
-        token,
       },
-      { status: 200 }
-    );
+      { status: 201 }
+    );  
+
+    // Set secure HttpOnly cookie
+    response.cookies.set("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      path: "/",
+      maxAge: 7 * 24 * 60 * 60, // 7 days
+    });
+
+    return response;
   } catch (error) {
     console.error("Login error:", error);
     return NextResponse.json(
