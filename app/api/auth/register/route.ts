@@ -37,6 +37,8 @@ export async function POST(request: Request) {
       password: hashedPassword,
     });
 
+    await newUser.save();
+
     // Generate JWT token
     const token = jwt.sign({ id: newUser._id, email: newUser.email }, JWT_SECRET!, {
       expiresIn: "7d",

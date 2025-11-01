@@ -10,7 +10,7 @@ import { toast } from "sonner";
 
 interface SignInFormProps {
   isSignUp: boolean;
-  onSubmit: (name?: string, email: string, password: string) => Promise<void>;
+  onSubmit: (email: string, password: string, name?: string) => Promise<void>;
   onToggle: () => void;
 }
 
@@ -50,7 +50,7 @@ export default function SignInForm({
               onChange={(e) => setName(e.target.value)}
               required={isSignUp}
               disabled={loading}
-              className="w-full px-4 py-2 border border-(--color-border) rounded-lg focus-visible:ring-(--color-ring) focus-visible:ring-1 focus-visible:border-(--color-ring)"
+              className="w-full border border-(--color-border) text-sm rounded-lg focus-visible:ring-(--color-ring) focus-visible:ring-1 focus-visible:border-(--color-ring) placeholder:text-sm"
             />
           </div>
         )}
@@ -66,7 +66,7 @@ export default function SignInForm({
             onChange={(e) => setEmail(e.target.value)}
             required
             disabled={loading}
-            className="w-full px-4 py-2 border border-(--color-border) rounded-lg focus:outline-none focus:ring-2 focus:ring-(--color-primary) placeholder:text-sm"
+            className="w-full border border-(--color-border) text-sm rounded-lg focus-visible:ring-(--color-ring) focus-visible:ring-1 focus-visible:border-(--color-ring) placeholder:text-sm"
           />
         </div>
 
@@ -80,9 +80,9 @@ export default function SignInForm({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            // minLength={6}
+            minLength={6}
             disabled={loading}
-            className="w-full px-4 py-2 border border-(--color-border) rounded-lg focus:outline-none focus:ring-2 focus:ring-(--color-primary) placeholder:text-sm"
+            className="w-full border border-(--color-border) text-sm rounded-lg focus-visible:ring-(--color-ring) focus-visible:ring-1 focus-visible:border-(--color-ring) placeholder:text-sm"
           />
         </div>
 

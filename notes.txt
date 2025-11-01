@@ -1,0 +1,85 @@
+ok the other chat got really full and slow so i am here, lets continue our discussion on my chat app project, just a reminder here are the project requirements
+
+
+
+
+
+this is basically a chat app using websockets to communicate with other users
+- sign in and sign up
+- add a chat (find user via some method like search name and email or whatever you thing is better)
+- every chat has conversation history containing text, images, and voice messages (we will implement voicemessages some other time to reduce complexity for now)
+- user can change its own name and bio, email and id will remain same i think idk
+- you can set theme
+- chat info panel contains chat stats like no of messages, media shared, and voice messages
+- i would like project to use use backend nextjs, but regarding other things like middleware and auth backend knowledge i dont know much, and **i dont know how complecated we want this project to become and what the appropriate amount of backend we need**, 
+- i still need to figure out the best way to construct our databases and nosql in mogodb
+- good file structure incorporating all this 
+- for this communication, this is basically following real life chat apps, one user has to add the person so he can speak with the other. I dont know if the other should receive message instantly from the first user or first he should add that user first (you tell me)
+- remember, you will tell me the necessary amount of backend, api, middleware, is needed
+- we might even deal with thing like isOnline, unread message count
+
+current file structure includes just the frontened
+root/app
+app/chat app/settings and app has layout, page, global (routing will be updated because its incopmlete, ex: we havent dont chat/chatID yet)
+componenets/ui componenets/chat componenets/settings components/auth
+hooks with usemobile and usetoast
+lib with utils and mockdata(this will be removed once actual data comes)
+public with images
+extras like gitignore nodemodules postcss tsconfig tailwindconfigjs componenetsjson packages packageslock
+
+so this is a little tricky project for my standards but i want to make things nicely and professionally according to the APPROPRIATE AMOUNT (very important, i dont want to needlessly overengineer), so i will need help, my frontend does work there are minor errors and inconsistencies but we will address them along with
+
+first read all this and comment your feedback and begin with good file structure
+
+
+
+root/
+├─ app/
+│  ├─ api/
+│  │   ├─ auth/
+│  │   │   ├─ register
+│  │   │   │   └─ route.ts
+│  │   │   ├─ login
+│  │   │   │   └─ route.ts
+│  │   │   └─ me
+│  │   │       └─ route.ts   
+│  │   └─ test/
+│  │        └─ route.ts
+│  ├─ chat/
+│  │   ├─ [chatId]/
+│  │   │   └─ page.tsx
+│  │   └─ page.tsx
+│  ├─ settings/page.tsx
+│  ├─ layout.tsx     ← Main app layout (after login)
+│  ├─ page.tsx
+│  └─ globals.css
+│
+├─ components/
+│  ├─ chat/
+│  ├─ ui/
+│  ├─ settings/
+│  └─ auth/
+│
+├─ server/
+│  ├─ models/
+│  │   ├─ User.ts
+│  │   ├─ Chat.ts
+│  │   └─ Message.ts
+│  ├─ actions/
+│  ├─ socket/
+│  ├─ auth/
+│  └─ db.ts
+│
+├─ lib/
+│  ├─ api.ts
+│  ├─ socket.ts
+│  └─ utils.ts
+│
+├─ types/
+├─ hooks/
+├─ public/
+├─ middleware.ts
+└─ next.config.js
+
+fix rings
+

@@ -11,9 +11,9 @@ export default function Home() {
   const [isSignUp, setIsSignUp] = useState(false);
 
   const handleSignUp = async (
-    name: string,
     email: string,
-    password: string
+    password: string,
+    name?: string,
   ) => {
     try {
       const res = await fetch("/api/auth/register", {
