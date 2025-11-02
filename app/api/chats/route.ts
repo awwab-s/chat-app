@@ -6,7 +6,7 @@ import { Chat } from "@/server/models/Chat";
 import { User } from "@/server/models/User";
 
 // Fetch all chats for the authenticated user
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     await connectDB();
 
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
     const userId = decoded.id;
 
     // Fetch chats where the user is a participant
-    const chats = await Chat.find({ participants: userId })
+    const chats = await Chat.find({ users: userId })
       .populate("users", "name email avatar status")
       .populate("lastMessage")
       .sort({ updatedAt: -1 });
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
     if (type === "direct" && users.length === 2) {
       const existingChat = await Chat.findOne({
         type: "direct",
-        participants: { $all: users, $size: 2 },
+        users: { $all: users, $size: 2 },
       });
 
       if (existingChat) {

@@ -12,19 +12,12 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Loader2 } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { UserType } from "@/types/index";
 
 interface ChatDialogueProps {
   open: boolean;
   onClose: () => void;
   onChatCreated: () => void;
-}
-
-interface UserType {
-  _id: string;
-  name: string;
-  email: string;
-  avatar?: string;
-  status?: string;
 }
 
 export default function ChatDialogue({
@@ -99,9 +92,8 @@ export default function ChatDialogue({
     ? users.filter((u) => {
         const query = search.toLowerCase();
         return (
-          (typeof u.name === "string" &&
-            u.name.toLowerCase().includes(query)) ||
-          (typeof u.email === "string" && u.email.toLowerCase().includes(query))
+          u.name.toLowerCase().includes(query) ||
+          u.email.toLowerCase().includes(query)
         );
       })
     : [];
@@ -144,7 +136,7 @@ export default function ChatDialogue({
                 <Avatar className="h-10 w-10">
                   <AvatarImage src={u.avatar || undefined} />
                   <AvatarFallback>
-                    {u.name ? u.name[0].toUpperCase() : "?"}
+                    {u.name ? u.name[0] : "?"}
                   </AvatarFallback>
                 </Avatar>
                 <div>

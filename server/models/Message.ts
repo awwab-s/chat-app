@@ -3,7 +3,7 @@ import { Schema, model, models, Document, Types } from "mongoose";
 export interface IMessage extends Document {
   chatId: Types.ObjectId;
   senderId: Types.ObjectId;
-  content?: string;
+  text?: string;
   imageURL?: string;
   audioURL?: string;
   readBy: Types.ObjectId[];
@@ -13,7 +13,7 @@ export interface IMessage extends Document {
 const MessageSchema = new Schema<IMessage>({
   chatId: { type: Schema.Types.ObjectId, ref: "Chat", required: true },
   senderId: { type: Schema.Types.ObjectId, ref: "User", required: true },
-  content: { type: String },
+  text: { type: String },
   imageURL: { type: String },
   audioURL: { type: String },
   readBy: [{ type: Schema.Types.ObjectId, ref: "User" }],

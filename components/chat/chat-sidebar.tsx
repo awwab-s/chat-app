@@ -3,42 +3,20 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
-import {
-  InputGroup,
-  InputGroupInput,
-  InputGroupAddon,
-} from "@/components/ui/input-group";
-import { Button } from "@/components/ui/button";
-import Image from "next/image";
-import { Hand, Plus, Scroll, Search, Settings } from "lucide-react";
+import { Plus, Search, Settings } from "lucide-react";
 import ChatItem from "./chat-item";
-import { MOCK_USERS } from "@/lib/mock-data";
+import { UserType, ChatType } from "@/types/index";
 import { BotMessageSquare } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import ChatDialogue from "./chat-dialogue";
 import { Loader2 } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+// import { useDebounce } from "use-debounce";
 
 interface ChatSidebarProps {
   selectedChat: string;
   onSelectChat: (id: string) => void;
-  user: any;
-}
-
-interface ChatType {
-  _id: string;
-  type: "direct" | "group";
-  groupName?: string;
-  users: {
-    _id: string;
-    name: string;
-    avatar?: string;
-    status?: "online" | "offline";
-  }[];
-  lastMessage?: {
-    text: string;
-    createdAt: string;
-  };
-  unreadCount?: number;
+  user: UserType;
 }
 
 export default function ChatSidebar({
@@ -49,55 +27,42 @@ export default function ChatSidebar({
   const [searchQuery, setSearchQuery] = useState("");
   const [showChatDialogue, setShowChatDialogue] = useState(false);
   const [chats, setChats] = useState<ChatType[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
+  // const [debouncedSearch] = useDebounce(searchQuery, 300);
 
   useEffect(() => {
-    const fetchChats = async () => {
-      try {
-        const res = await fetch("/api/chats");
-        if (!res.ok) {
-          throw new Error("Failed to fetch chats");
-        }
-        const data = await res.json();
-        setChats(data.chats || []);
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
     fetchChats();
   }, []);
 
-  // const filteredUsers = MOCK_USERS.filter((u) =>
-  //   u.name.toLowerCase().includes(searchQuery.toLowerCase())
-  // );
+  const fetchChats = async () => {
+    try {
+      setLoading(true);
+      const res = await fetch("/api/chats");
+      if (!res.ok) {
+        throw new Error("Failed to fetch chats");
+      }
+      const data = await res.json();
+      setChats(data.chats || []);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSettingsClick = () => {
     router.push("/settings");
   };
 
-  const filteredChats = chats
-    .map((chat) => {
-      const otherUser =
-        chat.type === "direct"
-          ? chat.users.find((u) => u._id !== user._id)
-          : null;
+  const filteredChats = chats.filter((chat) => {
+    const name =
+      chat.type === "group"
+        ? chat.groupName
+        : chat.users.find((u) => u._id !== user._id)?.name;
 
-      return {
-        _id: chat._id,
-        name: chat.type === "group" ? chat.groupName : otherUser?.name,
-        avatar:
-          chat.type === "group"
-            ? "/group-placeholder.png"
-            : otherUser?.avatar || "/placeholder.svg",
-        isOnline: otherUser?.status === "online",
-        lastMessage: chat.lastMessage,
-        unreadCount: chat.unreadCount || 0,
-      };
-    })
-    .filter((c) => c.name?.toLowerCase().includes(searchQuery.toLowerCase()));
+    return name?.toLowerCase().includes(searchQuery.toLowerCase());
+  });
 
   return (
     <div className="w-full sm:w-64 lg:w-72 xl:w-80 shrink-0 bg-(--color-surface) border-r border-(--color-border) flex flex-col h-screen">
@@ -154,19 +119,17 @@ export default function ChatSidebar({
       <ChatDialogue
         open={showChatDialogue}
         onClose={() => setShowChatDialogue(false)}
-        onChatCreated={() => {
-          console.log("Chat created!");
-        }}
+        onChatCreated={fetchChats}
       />
 
       {/* Chat Uers List */}
       <ScrollArea className="flex-1 min-h-0 overflow-y-auto">
         {loading ? (
-          <div className="flex items-center justify-center my-auto">
+          <div className="flex items-center justify-center h-full py-10">
             <Loader2 className="w-6 h-6 text-(--color-primary) animate-spin" />
           </div>
         ) : filteredChats.length === 0 ? (
-          <div className="flex items-center justify-center h-full">
+          <div className="flex items-center justify-center h-full py-10">
             <p className="text-sm text-(--color-text-tertiary)">
               No chats found.
             </p>
@@ -176,6 +139,7 @@ export default function ChatSidebar({
             <ChatItem
               key={c._id}
               chat={c}
+              user={user}
               isSelected={selectedChat === c._id}
               onClick={() => onSelectChat(c._id)}
             />
@@ -183,17 +147,17 @@ export default function ChatSidebar({
         )}
       </ScrollArea>
 
+      {/* User Profile */}
       <div className="p-4 border-t border-(--color-border) flex items-center gap-4">
-        <img
-          src={user.avatar || "/professional-man.png"}
-          alt={user.name || "User Avatar"}
-          className="w-14 h-14 rounded-full object-cover bg-(--color-background)"
-        />
+        <Avatar className="w-14 h-14">
+          <AvatarImage src={user.avatar} alt={user.name} />
+          <AvatarFallback className="text-xl">{user.name[0]}</AvatarFallback>
+        </Avatar>
         <div className="flex-1 min-w-0 ml-1">
           <p className="font-semibold text-lg text-(--color-text-primary) truncate">
-            {user.name || "John Doe"}
+            {user.name}
           </p>
-          <p className="text-sm text-green-500">{user.status || "Online"}</p>
+          <p className="text-sm text-green-500">Online</p>
         </div>
       </div>
     </div>
